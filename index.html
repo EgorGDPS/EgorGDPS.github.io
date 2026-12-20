@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EgorGDPS — Projects</title>
+<meta name="description" content="Explore EgorGDPS projects in mainline Linux, Android recovery, bootloaders and Python.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0c14;color:#f6f4ff;font:16px Arial,sans-serif}
+main,header,footer{width:min(1100px,90%);margin:auto}
+header,footer,.brand,.github,.bar,.top,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:82px}
+a{color:inherit;text-decoration:none}
+.brand{font-size:20px;letter-spacing:-.6px;font-weight:bold}
+.brand svg{width:34px;fill:#b598ff}
+.github,button{border:1px solid #373340;background:#191721;padding:10px 15px;border-radius:10px;font:bold 14px Arial;color:inherit;cursor:pointer}
+.github:hover,button:hover{border-color:#b598ff}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;border:1px solid #39304e;padding:66px 5%;background:#19122e}
+canvas,.hero:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}
+.hero:before{content:"";background:linear-gradient(90deg,#151125 2%,#151125eb 26%,transparent 68%);z-index:-1}
+code,small,footer{font:14px monospace;color:#c2a5ff}
+h1{font-size:clamp(48px,6vw,80px);letter-spacing:-.065em;margin:10px 0 14px}
+h1 span{color:#bc98ff}
+.hero p{max-width:415px;margin:0;color:#d3ccdf;font-size:18px;line-height:1.55}
+.bar{margin:45px 0 20px}
+h2{font-size:29px;letter-spacing:-1px;margin:0}
+nav{gap:6px}
+button{border-radius:30px;background:none;color:#b8b4c7;border-color:transparent}
+button[aria-pressed=true]{background:#bda1ff;color:#191128}
+#projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article a{display:flex;height:100%;flex-direction:column;align-items:start;padding:25px;background:#171620;border:1px solid #2c2938;border-radius:16px;transition:.2s}
+article a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.top{width:100%;color:#9791ab}
+.icon{border-radius:11px;padding:10px;display:flex;color:var(--accent);background:color-mix(in srgb,currentColor 12%,transparent)}
+h3{margin:20px 0 8px;font-size:22px;letter-spacing:-.5px}
+article p{line-height:1.55;color:#b7b3c6;margin:0 0 22px;font-size:15px}
+small{overflow-wrap:anywhere;margin-top:auto;font-size:12px;color:var(--accent)}
+footer{padding:35px 0;color:#aaa3be}
+@media(max-width:740px){
+#projects{grid-template-columns:minmax(0,1fr)}
+.bar{align-items:start;flex-direction:column;margin-top:30px}
+.hero{padding:32px 7% 180px}
+.hero:before{background:linear-gradient(#151125 20%,#151125da 40%,transparent 74%)}
+.hero p{font-size:16px}
+button{padding:9px 7px;font-size:13px}nav{flex-wrap:wrap}
+header{height:70px}
+}
+</style>
+<header><a class="brand" href="./"><svg viewBox="0 0 13 10" aria-hidden="true"><path fill-rule="evenodd" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM3 2h7v1h1v1h1v1h1v4h-1V6h-1v3H9V8H4v1H2V6H1v3H0V5h1V4h1V3h1zm0 2v2h2V4zm5 0v2h2V4zM3 9h2v1H3zm5 0h2v1H8z"/></svg>EgorGDPS</a>
+<a class="github" href="https://github.com/EgorGDPS">GitHub ↗</a></header>
+<main>
+<section class="hero"><canvas aria-hidden="true"></canvas><code>~/egorgdps $ whoami</code>
+<h1>EgorGDPS<span>_</span></h1>
+<p>I bring Linux to Android phones and build bootloaders, recovery images, and Python tools.</p></section>
+<div class="bar"><h2>Projects</h2><nav aria-label="Filter projects"></nav></div>
+<section id="projects" aria-label="Projects"></section>
+</main>
+<footer>© EgorGDPS <a href="#">Back to top ↑</a></footer>
+<script src="projects.js"></script>
+<script src="landscape.js"></script>
+</html>
