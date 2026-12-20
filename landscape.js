@@ -1,25 +1,25 @@
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let timer
 function draw(){
+ clearInterval(timer)
+ const foreground = document.createElement('canvas')
+ const layer = foreground.getContext('2d')
  const w = canvas.width = Math.round(canvas.clientWidth/3)
  const h = canvas.height = Math.round(canvas.clientHeight/3)
+ foreground.width=w
+ foreground.height=h
  const mobile = w<h*1.9
  const cx=Math.floor(w*(mobile?.62:.76)), horizon=Math.floor(h*(mobile?.82:.7))
  const radius=Math.round(Math.min(w*.15,h*.21))
  let seed=93
  const rand=()=> (seed=seed*16807%2147483647)/2147483647
  function rect(color,x,y,width=1,height=1){
-  ctx.fillStyle=color
-  ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(width),Math.ceil(height))
+  layer.fillStyle=color
+  layer.fillRect(Math.floor(x),Math.floor(y),Math.ceil(width),Math.ceil(height))
  }
- const sky=ctx.createLinearGradient(0,0,0,h)
- ;['#201442','#563593','#be61bb','#ff9392','#713ab1','#211745'].forEach((c,i)=>sky.addColorStop([0,.32,horizon/h-.12,horizon/h,horizon/h+.045,1][i],c))
- rect(sky,0,0,w,h)
- for(let i=0;i<w*.4;i++){
-  const x=rand()*w,y=rand()*horizon*.75
-  rect('#ffeaffaa',x,y)
-  if(i%11===0){rect('#fff0ff',x-1,y,3);rect('#fff0ff',x,y-1,1,3)}
- }
+ const stars = Array.from({length:Math.ceil(w*.4)},()=>[Math.floor(rand()*w),Math.floor(rand()*horizon*.75)])
  for(let i=-radius;i<=radius;i++){
   const r=Math.round(Math.sqrt(radius**2-i**2))
   if(i<4||i%4)rect(i<0?'#fff4bc':'#ffc497',cx-r,horizon-radius-4+i,r*2)
@@ -52,5 +52,40 @@ function draw(){
    }
   }
  })
+ const start=performance.now()
+ const sky=ctx.createLinearGradient(0,0,0,h)
+ ;['#201442','#563593','#be61bb','#ff9392','#713ab1','#211745'].forEach((c,i)=>sky.addColorStop([0,.32,horizon/h-.12,horizon/h,horizon/h+.045,1][i],c))
+ function frame(){
+  const t=reducedMotion.matches ? 0 : (performance.now()-start)/1000
+  ctx.fillStyle=sky
+  ctx.fillRect(0,0,w,h)
+  ctx.fillStyle='#fff0ff'
+  stars.forEach(([x,y],i)=>{
+   ctx.globalAlpha=.59+.36*Math.sin(i*7.3+t*(1.3+i%7*.3))
+   ctx.fillRect(x,y,1,1)
+   if(i%11===0){
+    ctx.fillRect(x-1,y,3,1)
+    ctx.fillRect(x,y-1,1,3)
+   }
+  })
+  // Keep the trail behind the mountains and clear of the headline.
+  const phase=(t+7)%10
+  if(phase<1.4){
+   const distance=Math.min(58,w*.32)
+   for(let i=0;i<14;i++){
+    const progress=phase/1.4-i/distance
+    if(progress<0) break
+    ctx.globalAlpha=(1-i/14)*Math.sin(Math.PI*progress)
+    ctx.fillRect(Math.floor(w*.96-distance*progress),
+     Math.floor(h*(mobile ? .39 : .045)+distance*progress*.38),1,1)
+   }
+  }
+  ctx.globalAlpha=1
+  ctx.drawImage(foreground,0,0)
+ }
+ frame()
+ if(!reducedMotion.matches && !document.hidden) timer=setInterval(frame,60)
 }
+reducedMotion.addEventListener('change',draw)
+document.addEventListener('visibilitychange',draw)
 new ResizeObserver(draw).observe(canvas)
